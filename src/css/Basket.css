@@ -1,0 +1,198 @@
+/* Sepet Genel Kapsayıcı */
+.basket-container {
+    max-width: 800px;
+    /* Sepet sayfası çok geniş olmamalı, okunabilirliği artırır */
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Sepet Başlığı */
+.basket-title {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f1f2f6;
+}
+
+/* Boş Sepet Uyarı Mesajı */
+.empty-basket {
+    text-align: center;
+    padding: 50px 0;
+    color: #95a5a6;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* Ürün Listesi Kapsayıcısı */
+.basket-items-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Ürünler arasındaki boşluk */
+}
+
+/* Tekil Ürün Kartı (Satır) */
+.basket-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: #fcfcfc;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.basket-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+    /* Üzerine gelince hafifçe sağa kayar */
+}
+
+/* Ürün Resmi Kapsayıcısı */
+.basket-item-image-wrapper {
+    width: 80px;
+    height: 80px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    margin-right: 20px;
+    flex-shrink: 0;
+    /* Resim alanının ezilmesini engeller */
+}
+
+.basket-item-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Ürün Bilgileri (Orta Kısım) */
+.basket-item-info {
+    flex-grow: 1;
+    /* Ortadaki alanın kalan tüm boşluğu kaplamasını sağlar */
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.basket-item-title {
+    font-size: 1.1rem;
+    color: #333;
+    margin: 0;
+    font-weight: 600;
+}
+
+.basket-item-quantity {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+.highlight-quantity {
+    font-weight: 700;
+    color: #2c3e50;
+    background-color: #eee;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+
+/* Ürün Fiyatı (Sağ Kısım) */
+.basket-item-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #27ae60;
+    min-width: 100px;
+    text-align: right;
+}
+
+/* Genel Toplam Alanı */
+.basket-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px dashed #ddd;
+}
+
+.basket-summary h3 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.total-amount {
+    font-size: 1.8rem !important;
+    color: #e74c3c !important;
+    /* Toplam fiyatı dikkat çekici kırmızı/turuncu yapar */
+}
+
+/* Alışverişi Tamamla Butonu */
+.checkout-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.checkout-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Fiyat ve Silme Butonunu yan yana tutan kapsayıcı */
+.basket-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    /* Fiyat ve çöp kutusu arasındaki boşluk */
+    margin-left: 10px;
+    /* Her ihtimale karşı soldan biraz boşluk */
+}
+
+/* Silme Butonu Tasarımı */
+.remove-item-btn {
+    background: transparent;
+    border: none;
+    color: #bdc3c7;
+    /* Varsayılan olarak soluk gri */
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+/* Mouse ile üzerine gelindiğinde oluşan efekt */
+.remove-item-btn:hover {
+    background-color: #fee2e2;
+    /* Çok açık kırmızı bir arka plan */
+    color: #e74c3c;
+    /* İkon rengi canlı kırmızıya döner */
+    transform: scale(1.05);
+    /* Buton çok hafif büyür */
+}
+
+.remove-item-btn:active {
+    transform: scale(0.95);
+    /* Tıklandığında içeri göçme hissi */
+}
