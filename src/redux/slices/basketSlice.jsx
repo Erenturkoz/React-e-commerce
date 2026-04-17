@@ -37,10 +37,26 @@ export const basketSlice = createSlice({
         },
         setDrawer: (state) => {
             state.drawer = !state.drawer
+        },
+        removeProduct: (state, action) => {
+            // action.payload içinden silinecek ürünün ID'si gelecek
+            const idToRemove = action.payload;
+
+            // 1. Ürünü Redux state'inden (ekrandan) sil
+            state.products = state.products.filter((product) => product.id !== idToRemove);
+
+            // 2. Güncel listeyi hemen LocalStorage'a kaydet
+            localStorage.setItem("basket", JSON.stringify(state.products));
+        },
+
+        // Sepeti tamamen boşaltmak istersen diye:
+        clearProducts: (state) => {
+            state.products = [];
+            localStorage.removeItem("basket");
         }
     }
 })
 
-export const { addToBasket, setDrawer } = basketSlice.actions
+export const { addToBasket, setDrawer, removeProduct, clearProducts } = basketSlice.actions
 
 export default basketSlice.reducer

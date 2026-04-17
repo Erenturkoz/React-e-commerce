@@ -1,11 +1,13 @@
 import React from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 // Silme ikonu için react-icons'dan şık bir çöp kutusu ekledik
 import { FiTrash2 } from "react-icons/fi";
 import '../css/Basket.css'
+import { clearProducts, removeProduct } from '../redux/slices/basketSlice';
 
 function Basket() {
-    const { products } = useSelector((store) => store.basket)
+    const { products } = useSelector((store) => store.basket);
+    const dispatch = useDispatch();
 
     const totalAmount = products?.reduce((total, product) => {
         return total + (product.price * product.quantity);
@@ -18,7 +20,7 @@ function Basket() {
             <button
                 className="remove-item-btn"
                 title="Ürünü Sil"
-                onClick={() => { /* Buraya dispatch(removeProduct(product.id)) gelecek */ }}
+                onClick={() => { dispatch(clearProducts()) }}
             >
                 Tümünü temizle
                 <FiTrash2 />
@@ -56,7 +58,7 @@ function Basket() {
                                         <button
                                             className="remove-item-btn"
                                             title="Ürünü Sil"
-                                            onClick={() => { /* Buraya dispatch(removeProduct(product.id)) gelecek */ }}
+                                            onClick={() => { dispatch(removeProduct(product.id)) }}
                                         >
                                             <FiTrash2 />
                                         </button>
